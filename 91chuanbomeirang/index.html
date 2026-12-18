@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91传播媒_网络内容分发与品牌传播平台_新媒体运营服务</title>
+<meta name="description" content="91传播媒是专注网络内容分发与品牌传播的新媒体平台，提供话题策划、多渠道投放、数据复盘与内容生产服务，助力品牌实现声量增长。">
+<meta name="keywords" content="91传播媒,内容分发,品牌传播,新媒体运营,话题策划">
+<meta name="author" content="91传播媒">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.91chuanbo.example/">
+<style>
+:root{
+  --ink:#141c2b;
+  --ink-soft:#3a465c;
+  --muted:#6b7689;
+  --brand:#1f6feb;
+  --brand-deep:#0e4bb8;
+  --brand-light:#e6f0ff;
+  --accent:#ff7a1a;
+  --accent-soft:#fff1e4;
+  --teal:#0fa38b;
+  --line:#dfe5ee;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,28,43,.08);
+  --shadow-sm:0 4px 14px rgba(20,28,43,.07);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,16.5px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;font-weight:700;letter-spacing:.2px}
+h2{font-size:clamp(1.45rem,2.4vw,2.05rem)}
+h3{font-size:clamp(1.08rem,1.5vw,1.3rem)}
+p{margin:0 0 1em}
+ul{margin:0 0 1em;padding-left:1.15em}
+.wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.6rem;top:.6rem}
+
+/* 顶部条 */
+.topbar{
+  background:linear-gradient(90deg,var(--brand-deep),var(--brand) 55%,var(--teal));
+  color:#eef5ff;font-size:.82rem;
+}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.45rem 0;flex-wrap:wrap}
+.topbar strong{color:#fff}
+.topbar .tb-links a{color:#e9f2ff;margin-left:1rem}
+.topbar .tb-links a:hover{color:#fff;text-decoration:underline}
+
+/* 导航 */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  transition:box-shadow .25s;
+}
+.site-header.elevated{box-shadow:0 6px 22px rgba(20,28,43,.09)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;letter-spacing:.5px;color:var(--ink)}
+.logo .mark{
+  width:2.05rem;height:2.05rem;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--teal));
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(31,111,235,.32);
+}
+.logo:hover{text-decoration:none}
+.logo .sub{font-size:.66rem;color:var(--muted);font-weight:500;letter-spacing:1.2px;display:block;line-height:1.1}
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;padding:.5rem .78rem;border-radius:9px;color:var(--ink-soft);
+  font-size:.93rem;font-weight:600;transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus{background:var(--brand-light);color:var(--brand-deep);text-decoration:none}
+.nav-links a.active{background:var(--brand);color:#fff}
+.nav-tools{display:flex;align-items:center;gap:.6rem}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.42rem .62rem;cursor:pointer;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;border-radius:2px;transition:transform .25s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border:0;border-radius:11px;padding:.62rem 1.15rem;font-size:.92rem;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:transform .18s,box-shadow .2s,background .2s,color .2s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,111,235,.28)}
+.btn-primary:hover{background:var(--brand-deep);box-shadow:0 10px 24px rgba(14,75,184,.34);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-deep);border:1px solid #c9dcff}
+.btn-ghost:hover{background:var(--brand-light);text-decoration:none}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#e96a0d;text-decoration:none}
+.btn-sm{padding:.4rem .8rem;font-size:.82rem;border-radius:9px}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;color:#eaf3ff;
+  background:
+    radial-gradient(900px 420px at 12% -10%,rgba(15,163,139,.42),transparent 62%),
+    radial-gradient(760px 420px at 92% 8%,rgba(255,122,26,.30),transparent 60%),
+    linear-gradient(140deg,#0b2a63 0%,#123a86 48%,#0b2a63 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:100% 46px;pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:2;padding:clamp(2.6rem,5.5vw,4.6rem) 0 clamp(2.4rem,5vw,4rem)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.4rem,3.2vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.3rem .8rem;border-radius:999px;letter-spacing:.6px;margin-bottom:1.1rem;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#4fe0c0;box-shadow:0 0 0 4px rgba(79,224,192,.22)}
+.hero h1{font-size:clamp(1.9rem,4vw,3.15rem);margin-bottom:.75rem;letter-spacing:1px}
+.hero h1 em{font-style:normal;color:#7ee8cf;position:relative}
+.hero p.lead{font-size:clamp(1rem,1.35vw,1.12rem);color:#cfe1ff;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:2.1rem}
+.hero-stats div{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+  border-radius:13px;padding:.75rem .8rem;
+}
+.hero-stats b{display:block;font-size:clamp(1.05rem,1.7vw,1.4rem);color:#fff}
+.hero-stats span{font-size:.78rem;color:#b9d0f5}
+.hero-card{
+  background:rgba(255,255,255,.96);color:var(--ink);border-radius:20px;
+  padding:1.3rem;box-shadow:0 26px 60px rgba(4,18,48,.42);border:1px solid rgba(255,255,255,.6);
+}
+.hero-card h2{font-size:1.05rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.hero-card h2::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--accent)}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.flow li{
+  display:flex;gap:.7rem;align-items:flex-start;font-size:.9rem;
+  background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:.6rem .75rem;
+  transition:border-color .2s,transform .2s;
+}
+.flow li:hover{border-color:var(--brand);transform:translateX(3px)}
+.flow b{color:var(--brand-deep);flex:0 0 auto;font-size:.85rem}
+.hero-card figure{margin:1rem 0 0;border-radius:13px;overflow:hidden;border:1px solid var(--line)}
+.hero-card figcaption{font-size:.75rem;color:var(--muted);padding:.4rem .1rem 0}
+
+/* Section 通用 */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.sec-head{max-width:56em;margin-bottom:1.9rem}
+.sec-head .kicker{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.6px;
+  color:var(--brand-deep);background:var(--brand-light);padding:.22rem .68rem;border-radius:7px;margin-bottom:.7rem;
+}
+.sec-head p{color:var(--muted);margin-bottom:0}
+.alt{background:#fff;border-block:1px solid var(--line)}
+
+/* 服务卡片 */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b9d0ff}
+.card .ico{
+  width:2.7rem;height:2.7rem;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;
+  background:var(--brand-light);color:var(--brand-deep);margin-bottom:.8rem;
+}
+.card:nth-child(3n+2) .ico{background:var(--accent-soft);color:#c95e05}
+.card:nth-child(3n) .ico{background:#e2f7f2;color:#0a7a68}
+.card h3{margin-bottom:.4rem}
+.card p{color:var(--ink-soft);font-size:.92rem;margin-bottom:.8rem}
+.tagline{font-size:.78rem;color:var(--muted);margin-top:auto;border-top:1px dashed var(--line);padding-top:.65rem}
+
+/* 数据条 */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1rem;
+  background:linear-gradient(120deg,#0e2a5e,#134a9e);color:#e6f0ff;border-radius:var(--radius);
+  padding:clamp(1.3rem,3vw,2.1rem);
+}
+.metrics b{display:block;font-size:clamp(1.5rem,3vw,2.3rem);color:#fff;letter-spacing:1px}
+.metrics span{font-size:.85rem;color:#bcd4f8}
+
+/* 筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.3rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.42rem .95rem;border-radius:999px;font-size:.85rem;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active,.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;align-items:center;margin-left:auto;flex-wrap:wrap}
+.search-box input{
+  font-family:inherit;font-size:.88rem;padding:.5rem .85rem;border-radius:10px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);min-width:min(60vw,190px);
+}
+.search-box input:focus{outline:3px solid orange;outline-offset:1px}
+.case-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.15rem}
+.case{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.case:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.case figure{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:#e9eff8}
+.case figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.case:hover figure img{transform:scale(1.06)}
+.case .badge{
+  position:absolute;left:.65rem;top:.65rem;background:rgba(11,42,99,.86);color:#fff;
+  font-size:.72rem;font-weight:700;padding:.22rem .6rem;border-radius:7px;letter-spacing:.5px;
+}
+.case-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.case-body h3{font-size:1.02rem;margin:0}
+.case-body p{font-size:.89rem;color:var(--ink-soft);margin:0}
+.case-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem}
+.pill{font-size:.72rem;color:var(--brand-deep);background:var(--brand-light);padding:.16rem .58rem;border-radius:999px;font-weight:600}
+.case-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.5rem;
+  border-top:1px dashed var(--line);padding-top:.65rem;
+}
+.act{display:flex;gap:.4rem}
+.act button{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.3rem .6rem;
+  font-size:.78rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;font-weight:600;
+  display:inline-flex;align-items:center;gap:.28rem;transition:all .18s;
+}
+.act button:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-light)}
+.act button.liked{background:#ffe9e9;border-color:#ffb3b3;color:#c53030}
+.act button.saved{background:var(--accent-soft);border-color:#ffc79a;color:#b8560a}
+.empty-note{
+  display:none;margin-top:1rem;padding:.9rem 1.1rem;border-radius:12px;
+  background:var(--accent-soft);border:1px solid #ffd2ab;color:#9c4a06;font-size:.9rem;
+}
+.empty-note.show{display:block}
+
+/* 流程时间线 */
+.timeline{position:relative;display:grid;gap:1.1rem;padding-left:1.6rem}
+.timeline::before{
+  content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4rem;width:2px;
+  background:linear-gradient(var(--brand),var(--teal));border-radius:2px;
+}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;box-shadow:var(--shadow-sm)}
+.step::before{
+  content:"";position:absolute;left:-1.28rem;top:1.15rem;width:12px;height:12px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.step h3{font-size:1rem;margin-bottom:.3rem}
+.step p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+/* 两栏内容 */
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.2rem,3vw,2.4rem);align-items:start}
+.article-body h3{margin-top:1.3rem}
+.article-body p{color:var(--ink-soft)}
+.side{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow-sm);
+}
+.side h3{font-size:1rem;margin-bottom:.7rem;padding-bottom:.55rem;border-bottom:2px solid var(--brand-light)}
+.side ul{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.side li{font-size:.88rem;color:var(--ink-soft);padding-left:1.05rem;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.side .note{font-size:.8rem;color:var(--muted);background:var(--bg);border-radius:10px;padding:.7rem .8rem;margin-top:.9rem}
+
+/* FAQ */
+.faq-list{display:grid;gap:.7rem;max-width:62em}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:var(--brand)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;cursor:pointer;
+  font-family:inherit;font-size:.98rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q .arrow{flex:0 0 auto;width:1.5rem;height:1.5rem;border-radius:8px;background:var(--brand-light);color:var(--brand-deep);display:grid;place-items:center;font-size:.9rem;transition:transform .25s,background .2s}
+.faq-item.open .arrow{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;font-size:.9rem;color:var(--ink-soft);border-top:1px solid var(--line)}
+.faq-item.open .faq-a{display:block}
+
+/* CTA */
+.cta{
+  background:linear-gradient(120deg,#0b2a63,#134a9e 60%,#0f8f7b);color:#eaf2ff;
+  border-radius:20px;padding:clamp(1.5rem,3.4vw,2.6rem);display:grid;
+  grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta h2{color:#fff;margin-bottom:.5rem}
+.cta p{color:#c8dcff;margin-bottom:0}
+.cta form{display:grid;gap:.65rem}
+.cta input{
+  font-family:inherit;font-size:.92rem;padding:.68rem .9rem;border-radius:11px;border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.12);color:#fff;
+}
+.cta input::placeholder{color:#b9cdf0}
+.cta input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.form-msg{font-size:.82rem;color:#a7f3df;min-height:1.2em}
+
+/* 页脚 */
+.site-footer{background:#0d1730;color:#b9c6dd;padding:clamp(2rem,4vw,3rem) 0 1.4rem;font-size:.88rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.95rem;margin-bottom:.75rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.42rem}
+.site-footer a{color:#b9c6dd}
+.site-footer a:hover{color:#fff}
+.footer-brand p{color:#93a5c4;max-width:30em}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.13);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#8496b6;font-size:.8rem;
+}
+
+/* Toast & 弹窗 */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,140%);
+  background:#141c2b;color:#fff;padding:.65rem 1.1rem;border-radius:11px;font-size:.86rem;
+  box-shadow:0 14px 34px rgba(0,0,0,.28);z-index:120;transition:transform .32s;max-width:90vw;
+}
+.toast.show{transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(10,18,34,.6);display:none;place-items:center;z-index:130;padding:1rem;
+}
+.modal.open{display:grid}
+.modal-box{
+  background:#fff;border-radius:18px;padding:1.4rem;width:min(100%,460px);box-shadow:0 30px 70px rgba(0,0,0,.34);
+  animation:pop .25s ease-out;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box h3{margin-bottom:.5rem}
+.modal-box p{font-size:.9rem;color:var(--ink-soft)}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem;flex-wrap:wrap}
+.to-top{
+  position:fixed;right:1rem;bottom:1.1rem;width:2.7rem;height:2.7rem;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.05rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(31,111,235,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:110;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;background:#fff;
+    flex-direction:column;align-items:stretch;gap:.1rem;padding:.6rem .9rem 1rem;
+    border-bottom:1px solid var(--line);box-shadow:0 18px 34px rgba(20,28,43,.14);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.68rem .8rem;border-radius:9px}
+  .nav{position:relative;flex-wrap:wrap}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .topbar .tb-links{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{min-width:0;flex:1}
+  section{padding:2rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <div><strong>91传播媒</strong> · 内容分发与品牌传播服务台 · 服务时间 09:00–21:00</div>
+    <div class="tb-links">
+      <a href="#cases">精选案例</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">项目咨询</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="主导航">
+      <a class="logo" href="#top" aria-label="91传播媒 首页">
+        <span class="mark" aria-hidden="true">91</span>
+        <span>91传播媒<span class="sub">CONTENT · REACH · BRAND</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">分发服务</a></li>
+        <li><a href="#cases">案例库</a></li>
+        <li><a href="#process">协作流程</a></li>
+        <li><a href="#insight">传播观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系咨询</a></li>
+      </ul>
+      <div class="nav-tools">
+        <a class="btn btn-primary btn-sm" href="#contact">获取传播方案</a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开或收起导航菜单">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow"><i aria-hidden="true"></i>品牌传播 · 内容分发 · 声量增长</span>
+          <h1 id="heroTitle">91传播媒：让<em>好内容</em>找到对的读者</h1>
+          <p class="lead">91传播媒围绕话题策划、内容生产、多渠道分发与效果复盘，为品牌、机构与创作者提供完整的内容传播解决方案。我们不追逐虚高的曝光数字，而是把每一次发布都落回到真实的阅读、讨论与行动转化。</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#contact">预约传播诊断</a>
+            <a class="btn btn-ghost" href="#cases">查看实战案例</a>
+          </div>
+          <div class="hero-stats" aria-label="平台关键数据">
+            <div><b>3200+</b><span>累计服务传播项目</span></div>
+            <div><b>180+</b><span>长期合作渠道</span></div>
+            <div><b>92%</b><span>客户年度复购比例</span></div>
+            <div><b>6h</b><span>热点响应启动时效</span></div>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="传播服务链路">
+          <h2>一次传播的四段链路</h2>
+          <ul class="flow">
+            <li><b>01</b><span>话题诊断：梳理目标人群、关键词布局与内容方向，明确可衡量的传播目标。</span></li>
+            <li><b>02</b><span>内容生产：结构化撰写、视觉化表达与信息核校，保证可读性与可信度。</span></li>
+            <li><b>03</b><span>渠道分发：多平台同步与错峰发布，配合关键词收录与话题扩散节奏。</span></li>
+            <li><b>04</b><span>数据复盘：阅读来源、停留时长与互动结构分析，形成可复用的传播方法。</span></li>
+          </ul>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=820&q=70" alt="91传播媒团队围绕内容分发与渠道排期进行传播方案讨论的会议场景" loading="lazy" width="820" height="520">
+            <figcaption>团队围绕内容分发节奏与关键词布局进行方案评审</figcaption>
+          </figure>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务 -->
+  <section id="services" aria-labelledby="servicesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">SERVICES</span>
+        <h2 id="servicesTitle">91传播媒的五项核心传播服务</h2>
+        <p>从内容策划到渠道落地，每一项服务都对应清晰的交付物与验收指标。您可以单独采购，也可以组合成季度传播套餐，由专属传播策划统一对接。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">◎</div>
+          <h3>话题策划与关键词布局</h3>
+          <p>基于行业词库与用户搜索意图，设计主关键词、长尾关键词与内容矩阵，让内容在发布前就具备被搜索、被引用、被讨论的潜力。</p>
+          <p class="tagline">交付：关键词地图 / 选题清单 / 话题节奏表</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">✎</div>
+          <h3>品牌内容生产</h3>
+          <p>由编辑团队完成深度文、资讯稿、产品解析与品牌故事的撰写与打磨，统一语气与信息口径，兼顾专业表达与阅读体验。</p>
+          <p class="tagline">交付：成稿文件 / 配图方案 / 校对记录</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⤢</div>
+          <h3>多渠道内容分发</h3>
+          <p>覆盖资讯门户、行业媒体、社区与自有阵地，按渠道特性调整标题、摘要与排版，实现同一主题的多形态、多入口曝光。</p>
+          <p class="tagline">交付：渠道排期 / 发布记录 / 收录跟踪</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◔</div>
+          <h3>数据监测与效果复盘</h3>
+          <p>跟踪阅读量、来源结构、关键词排名与互动转化，输出周报与结案报告，让传播预算的每一部分都有据可查。</p>
+          <p class="tagline">交付：数据看板 / 周报 / 结案分析</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">✦</div>
+          <h3>舆情观察与内容纠偏</h3>
+          <p>监测与品牌相关的讨论走向，识别误解与风险话题，提供澄清式内容的写作与发布建议，帮助品牌保持稳定、清晰的对外形象。</p>
+          <p class="tagline">交付：舆情简报 / 澄清稿 / 应对手册</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⚑</div>
+          <h3>长期传播托管</h3>
+          <p>为需要持续曝光的品牌提供按月的传播托管，固定选题会、固定发布节奏、固定复盘机制，逐步积累可沉淀的品牌内容资产。</p>
+          <p class="tagline">交付：月度传播计划 / 内容日历 / 季度复盘</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据 -->
+  <section class="alt" aria-labelledby="metricsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">RESULTS</span>
+        <h2 id="metricsTitle">以结果为导向的传播工作方式</h2>
+        <p>91传播媒在项目启动前会与客户共同确认一组核心指标，避免用模糊的“曝光”替代真实效果。以下为近期项目复盘中的通用口径说明。</p>
+      </div>
+      <div class="metrics">
+        <div><b>1.9亿+</b><span>年度内容触达阅读人次</span></div>
+        <div><b>2700</b><span>年均可跟踪关键词数量</span></div>
+        <div><b>4.6%</b><span>内容平均互动参与率</span></div>
+        <div><b>36h</b><span>完成一轮全渠道分发的平均周期</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例 -->
+  <section id="cases" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">CASES</span>
+        <h2 id="casesTitle">精选传播案例与内容拆解</h2>
+        <p>每一则案例都记录了项目背景、内容策略与实际反馈。您可以用标签或关键词快速筛选，也可以对感兴趣的案例点赞、收藏，便于后续与团队沟通。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="案例筛选">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="brand" aria-pressed="false">品牌传播</button>
+        <button class="chip" data-filter="product" aria-pressed="false">产品解析</button>
+        <button class="chip" data-filter="event" aria-pressed="false">活动扩散</button>
+        <button class="chip" data-filter="topic" aria-pressed="false">话题运营</button>
+        <div class="search-box">
+          <label class="skip" for="caseSearch">搜索案例</label>
+          <input type="search" id="caseSearch" placeholder="输入关键词筛选案例，如“出海”“科普”">
+        </div>
+      </div>
+
+      <div class="case-list" id="caseList">
+        <article class="case" data-cat="brand" data-keys="品牌出海 关键词布局 资讯稿">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=70" alt="品牌出海传播项目中的数据分析与关键词排名跟踪界面" loading="lazy" width="700" height="394">
+            <span class="badge">品牌传播</span>
+          </figure>
+          <div class="case-body">
+            <h3>制造品牌出海：从关键词布局到资讯分发</h3>
+            <p>围绕海外市场搜索习惯重建关键词地图，配合二十余篇资讯稿与产品解析稿的分批投放，帮助品牌在三个月内形成稳定的搜索入口。</p>
+            <div class="case-meta"><span class="pill">关键词布局</span><span class="pill">资讯稿</span><span class="pill">海外市场</span></div>
+            <div class="case-foot">
+              <div class="act">
+                <button class="like" data-count="27" aria-label="点赞该案例">♥ <span>27</span></button>
+                <button class="save" aria-pressed="false">☆ 收藏</button>
+                <button class="copy" data-url="https://www.91chuanbo.example/case/outbound">复制链接</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="product" data-keys="产品解析 使用场景 科普内容">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=70" alt="产品解析内容创作中使用的写作文档与场景化说明图示" loading="lazy" width="700" height="394">
+            <span class="badge">产品解析</span>
+          </figure>
+          <div class="case-body">
+            <h3>新品类科普：用场景化解析替代参数堆砌</h3>
+            <p>把复杂的性能参数转写为可感知的使用场景，配合图解式小标题与问答结构，使内容在搜索页与社区讨论中更易被引用。</p>
+            <div class="case-meta"><span class="pill">场景化写作</span><span class="pill">问答结构</span><span class="pill">科普内容</span></div>
+            <div class="case-foot">
+              <div class="act">
+                <button class="like" data-count="19" aria-label="点赞该案例">♥ <span>19</span></button>
+                <button class="save" aria-pressed="false">☆ 收藏</button>
+                <button class="copy" data-url="https://www.91chuanbo.example/case/product">复制链接</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="event" data-keys="活动扩散 会议传播 现场内容">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=70" alt="线下发布会现场的内容传播与观众互动记录场景" loading="lazy" width="700" height="394">
+            <span class="badge">活动扩散</span>
+          </figure>
+          <div class="case-body">
+            <h3>年度发布会：三段式节奏带动活动声量</h3>
+            <p>以预热、现场、余温三段节奏组织内容：会前释放议程看点，会中同步关键观点，会后沉淀金句与回顾长文，延长活动生命周期。</p>
+            <div class="case-meta"><span class="pill">三段式节奏</span><span class="pill">现场速记</span><span class="pill">会后沉淀</span></div>
+            <div class="case-foot">
+              <div class="act">
+                <button class="like" data-count="34" aria-label="点赞该案例">♥ <span>34</span></button>
+                <button class="save" aria-pressed="false">☆ 收藏</button>
+                <button class="copy" data-url="https://www.91chuanbo.example/case/event">复制链接</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="topic" data-keys="话题运营 社区讨论 互动设计">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=70" alt="社区话题运营中的内容排期与互动讨论规划清单" loading="lazy" width="700" height="394">
+            <span class="badge">话题运营</span>
+          </figure>
+          <div class="case-body">
+            <h3>社区话题运营：让讨论自然生长而非硬推</h3>
+            <p>先设计一个可回答、可争议、可分享的核心问题，再以不同身份视角补充观点，形成讨论层次，避免单向刷屏式的自说自话。</p>
+            <div class="case-meta"><span class="pill">核心问题</span><span class="pill">多视角</span><span class="pill">互动设计</span></div>
+            <div class="case-foot">
+              <div class="act">
+                <button class="like" data-count="41" aria-label="点赞该案例">♥ <span>41</span></button>
+                <button class="save" aria-pressed="false">☆ 收藏</button>
+                <button class="copy" data-url="https://www.91chuanbo.example/case/topic">复制链接</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="brand" data-keys="品牌故事 创始人 访谈内容">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=700&q=70" alt="品牌故事访谈内容采集时的握手与合作沟通画面" loading="lazy" width="700" height="394">
+            <span class="badge">品牌传播</span>
+          </figure>
+          <div class="case-body">
+            <h3>创始人访谈：把品牌理念讲成可以转述的故事</h3>
+            <p>通过三轮深访提炼三个可被记住的关键节点，形成叙事主线，再拆分为短图文与播客摘录，让理念在不同渠道保持一致的表达。</p>
+            <div class="case-meta"><span class="pill">深度访谈</span><span class="pill">叙事主线</span><span class="pill">多形态改编</span></div>
+            <div class="case-foot">
+              <div class="act">
+                <button class="like" data-count="23" aria-label="点赞该案例">♥ <span>23</span></button>
+                <button class="save" aria-pressed="false">☆ 收藏</button>
+                <button class="copy" data-url="https://www.91chuanbo.example/case/story">复制链接</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="product" data-keys="工具测评 对比内容 用户口碑">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=70" alt="团队协作进行工具对比测评内容整理的工作桌面场景" loading="lazy" width="700" height="394">
+            <span class="badge">产品解析</span>
+          </figure>
+          <div class="case-body">
+            <h3>对比式测评：用可复现的方法赢取信任</h3>
+            <p>明确测试条件与评价维度，公开数据来源与偏差说明，用可复现的方法替代主观判断，让读者能依据内容自行得出结论。</p>
+            <div class="case-meta"><span class="pill">测试方法</span><span class="pill">偏差说明</span><span class="pill">用户口碑</span></div>
+            <div class="case-foot">
+              <div class="act">
+                <button class="like" data-count="15" aria-label="点赞该案例">♥ <span>15</span></button>
+                <button class="save" aria-pressed="false">☆ 收藏</button>
+                <button class="copy" data-url="https://www.91chuanbo.example/case/review">复制链接</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有匹配到相关案例，请更换关键词或点击“全部”查看所有案例。</p>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section id="process" class="alt" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">WORKFLOW</span>
+        <h2 id="processTitle">91传播媒的六步协作流程</h2>
+        <p>清晰的流程可以让传播项目在有限周期内保持稳定输出。以下步骤为常规项目的标准节奏，具体周期会依据内容体量与渠道数量调整。</p>
+      </div>
+      <div class="timeline">
+        <div class="step">
+          <h3>第一步 · 需求对齐</h3>
+          <p>确认传播目标、目标人群、时间窗口与预算范围，明确哪些指标是本次项目的核心验收标准，避免后续方向漂移。</p>
+        </div>
+        <div class="step">
+          <h3>第二步 · 关键词与选题</h3>
+          <p>整理行业词库，区分核心词、长尾词与场景词，据此生成选题清单，并标注每个选题的目标渠道与预期作用。</p>
+        </div>
+        <div class="step">
+          <h3>第三步 · 内容生产与审核</h3>
+          <p>按选题分配写作与设计资源，完成初稿、校对与事实核验，关键信息由客户方确认后进入发布队列。</p>
+        </div>
+        <div class="step">
+          <h3>第四步 · 多渠道分发</h3>
+          <p>依据渠道特性改写标题与摘要，安排错峰发布，同步跟踪收录情况与首轮阅读反馈。</p>
+        </div>
+        <div class="step">
+          <h3>第五步 · 数据复盘</h3>
+          <p>汇总阅读来源、停留时长、互动结构与关键词表现，识别表现突出与低于预期的内容，形成调整建议。</p>
+        </div>
+        <div class="step">
+          <h3>第六步 · 资产沉淀</h3>
+          <p>将高效果内容整理为可复用的内容模板与表达口径，沉淀为品牌长期传播资产，支撑下一轮项目启动。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 传播观察 -->
+  <section id="insight" aria-labelledby="insightTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">INSIGHTS</span>
+        <h2 id="insightTitle">关于内容分发与品牌传播的几点观察</h2>
+        <p>以下内容整理自 91传播媒的项目复盘笔记，讨论的是传播实践中反复出现的问题，而不是抽象的理论口号。</p>
+      </div>
+      <div class="split">
+        <div class="article-body">
+          <h3>一、内容的第一价值是可读，而不是可查</h3>
+          <p>许多品牌在传播中把关键词密度当作唯一的优化目标，结果写出的稿件生硬、重复，读者读不过三段就会离开。真正的搜索优化应当建立在清晰的信息结构之上：标题回答“这是什么”，小标题回答“怎么做到”，正文回答“凭什么值得相信”。当读者愿意完整读完，停留时长与互动率自然提升，这些信号本身就是最有效的优化。</p>
+
+          <h3>二、渠道不是越多越好，而是越匹配越好</h3>
+          <p>在 91传播媒的实践中，一个常见误区是把分发当成“铺量”。渠道数量增加并不必然带来阅读增长，因为不同平台的读者预期、内容节奏与信息密度差异很大。一篇三千字的深度解析放在以短平快为主的渠道，往往不如浓缩成六段要点更有效；反过来，复杂议题如果只投放碎片信息，也很难建立可信度。我们通常建议先建立“核心渠道＋补充渠道”的两层结构，优先把核心渠道的内容完整度做扎实。</p>
+
+          <h3>三、复盘要回答具体问题，而不是罗列数据</h3>
+          <p>一份好的结案报告不必面面俱到，但至少要回答三个问题：哪些内容超出预期，原因是什么；哪些内容低于预期，是选题问题还是渠道问题；下一轮可以立刻调整的动作是什么。把这三个问题写清楚，传播复盘才会变成下一次项目的起点，而不是一份存档文件。</p>
+
+          <h3>四、长期品牌内容需要统一的表达口径</h3>
+          <p>当不同人、不同时间、不同渠道分别发声时，最容易出现的问题不是内容质量下降，而是信息彼此矛盾。91传播媒在长期托管项目中会为客户维护一份表达口径文档，记录品牌定位、核心主张、禁用表述与常见问答，让每一次内容生产都建立在这份基础之上。</p>
+
+          <h3>五、热点值得追，但不值得为追而追</h3>
+          <p>热点能带来短期曝光，但只有在与品牌议题自然相关时，参与讨论才有说服力。我们的判断标准很简单：如果去掉品牌名，这篇内容是否仍然对读者有用？如果答案是肯定的，那么这场内容分发就值得做。</p>
+        </div>
+        <aside class="side" aria-label="传播自查清单">
+          <h3>发布前的五项自查</h3>
+          <ul>
+            <li>标题是否在三秒内说明内容价值？</li>
+            <li>前两段是否给出明确结论或承诺？</li>
+            <li>小标题是否可独立成立，便于快速扫读？</li>
+            <li>关键数据是否有来源或方法说明？</li>
+            <li>结尾是否给出清晰的下一步行动？</li>
+          </ul>
+          <p class="note">这份清单适用于资讯稿、品牌故事、产品解析与活动报道等多种内容形态，是 91传播媒编辑团队的通用检查项。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">常见问题解答</h2>
+        <p>关于合作方式、周期、交付与效果评估的高频问题。若此处未覆盖您的疑问，可通过页面底部的咨询表单进一步沟通。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">91传播媒可以承接哪些类型的传播需求？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a">我们主要承接品牌传播、产品解析、活动扩散、话题运营与长期内容托管五类需求。既支持单次项目的完整策划与分发，也支持按月推进的持续传播，具体组合方式会在需求沟通阶段给出建议。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一个常规传播项目的周期大概是多久？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a">在资料齐备的前提下，单轮内容的策划、生产与分发通常在七个工作日内完成。若涉及线下活动实时报道、多轮话题扩散或跨区域投放，整体周期会相应延长，我们会提前给出明确的排期表。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何评估传播效果，是否只看阅读量？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a">阅读量只是基础指标。我们会同时跟踪阅读来源结构、平均停留时长、互动参与率、关键词收录变化与客户侧收到的有效咨询量，并在项目结案时以可比较的口径汇总结论。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">内容由谁负责创意与审校，客户需要投入多少精力？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a">策划、撰写、设计与分发均由 91传播媒团队完成。客户方主要参与目标确认、事实核验与关键信息审批三个环节，我们希望把客户的时间集中在专业判断上，而非反复修改文字细节。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如果对分发内容不满意，可以调整吗？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a">发布前的内容可依据约定的修改轮次调整；已发布内容我们会在下一轮排期中通过补充稿件或澄清说明进行纠正。我们也会在项目早期通过稿件样例确认表达风格，减少后期返工。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="contactTitle">聊聊您的传播计划</h2>
+          <p>留下联系方式与大致需求，91传播媒的传播策划会在一个工作日内与您联系，提供初步的内容方向与估算排期。所有沟通信息仅用于项目对接。</p>
+        </div>
+        <form id="contactForm" novalidate>
+          <label class="skip" for="name">您的称呼</label>
+          <input type="text" id="name" name="name" placeholder="您的称呼">
+          <label class="skip" for="phone">联系方式</label>
+          <input type="text" id="phone" name="phone" placeholder="手机或邮箱">
+          <label class="skip" for="topic">传播需求</label>
+          <input type="text" id="topic" name="topic" placeholder="例如：品牌传播 / 产品解析 / 活动扩散">
+          <button class="btn btn-accent" type="submit">提交咨询</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>91传播媒</h3>
+        <p>专注内容分发与品牌传播的服务团队，围绕话题策划、内容生产、渠道投放与效果复盘，为品牌与机构提供可落地、可衡量的传播方案。</p>
+      </div>
+      <div>
+        <h3>服务内容</h3>
+        <ul>
+          <li><a href="#services">话题策划与关键词布局</a></li>
+          <li><a href="#services">品牌内容生产</a></li>
+          <li><a href="#services">多渠道内容分发</a></li>
+          <li><a href="#services">数据监测与复盘</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#cases">精选案例库</a></li>
+          <li><a href="#process">协作流程</a></li>
+          <li><a href="#insight">传播观察</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与支持</h3>
+        <ul>
+          <li>服务时间：09:00–21:00</li>
+          <li>咨询邮箱：hello@91chuanbo.example</li>
+          <li>商务合作：+86 000-0000-0000</li>
+          <li><a href="#contact">在线提交需求</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 91传播媒 版权所有 · 内容分发与品牌传播服务平台</span>
+      <span>关键词：91传播媒 · 内容分发 · 品牌传播 · 新媒体运营</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">分享提示</h3>
+    <p id="modalText">已将链接复制到剪贴板。您也可以将本页分享给需要内容分发与品牌传播方案的同事。</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" id="modalClose">关闭</button>
+      <button class="btn btn-primary btn-sm" id="modalOk">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Organization",
+      "name":"91传播媒",
+      "alternateName":"91传播媒内容分发平台",
+      "url":"https://www.91chuanbo.example/",
+      "description":"91传播媒是专注网络内容分发与品牌传播的新媒体平台，提供话题策划、多渠道投放、数据复盘与内容生产服务。",
+      "slogan":"让好内容找到对的读者",
+      "email":"hello@91chuanbo.example",
+      "areaServed":"CN",
+      "knowsAbout":["内容分发","品牌传播","新媒体运营","关键词布局","话题策划"]
+    },
+    {
+      "@type":"WebSite",
+      "name":"91传播媒",
+      "url":"https://www.91chuanbo.example/",
+      "inLanguage":"zh-CN",
+      "publisher":{"@id":"https://www.91chuanbo.example/#org"},
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://www.91chuanbo.example/?s={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"91传播媒可以承接哪些类型的传播需求？","acceptedAnswer":{"@type":"Answer","text":"主要承接品牌传播、产品解析、活动扩散、话题运营与长期内容托管五类需求，支持单次项目与按月持续推进两种合作方式。"}},
+        {"@type":"Question","name":"一个常规传播项目的周期大概是多久？","acceptedAnswer":{"@type":"Answer","text":"资料齐备的前提下，单轮内容的策划、生产与分发通常在七个工作日内完成，复杂项目会提前给出明确排期表。"}},
+        {"@type":"Question","name":"如何评估传播效果，是否只看阅读量？","acceptedAnswer":{"@type":"Answer","text":"阅读量只是基础指标，同时跟踪阅读来源结构、停留时长、互动参与率、关键词收录与有效咨询量等维度。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', function(){
+      var open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* 头部阴影 */
+  var header = document.querySelector('.site-header');
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle('elevated', y > 8);
+    if (toTop) toTop.classList.toggle('show', y > 460);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if (toTop) {
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 弹窗 */
+  var modal = document.getElementById('modal');
+  var modalText = document.getElementById('modalText');
+  function openModal(text){
+    if (!modal) return;
+    if (text) modalText.textContent = text;
+    modal.classList.add('open');
+  }
+  function closeModal(){ if (modal) modal.classList.remove('open'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOk').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+  /* 案例筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cases = Array.prototype.slice.call(document.querySelectorAll('#caseList .case'));
+  var searchInput = document.getElementById('caseSearch');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cases.forEach(function(el){
+      var cat = el.getAttribute('data-cat');
+      var keys = (el.getAttribute('data-keys') || '').toLowerCase();
+      var text = (el.textContent || '').toLowerCase();
+      var okCat = (currentFilter === 'all') || (cat === currentFilter);
+      var okQ = !q || keys.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = okCat && okQ;
+      el.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    if (emptyNote) emptyNote.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilter);
+  }
+
+  /* 点赞 / 收藏 / 复制 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      var n = liked ? base + 1 : base;
+      if (span) span.textContent = n;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞，感谢您的反馈' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        resolve();
+      } catch (err) { reject(err); }
+    });
+  }
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.getAttribute('data-url') || window.location.href;
+      copyText(url).then(function(){
+        showToast('链接已复制');
+        openModal('案例链接已复制到剪贴板，您可以直接分享给同事。页面上方“联系咨询”也可获取定制传播方案。');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
+  /* 联系表单 */
+  var form = document.getElementById('contactForm');
+  var formMsg = document.getElementById('formMsg');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+      var topic = document.getElementById('topic').value.trim();
+      if (!name || !phone) {
+        formMsg.textContent = '请填写称呼与联系方式，方便我们与您取得联系。';
+        return;
+      }
+      if (!topic) {
+        formMsg.textContent = '请简单描述您的传播需求，例如品牌传播或产品解析。';
+        return;
+      }
+      formMsg.textContent = '已收到您的需求，91传播媒策划将在 1 个工作日内联系您。';
+      showToast('咨询提交成功');
+      form.reset();
+    });
+  }
+
+})();
+</script>
+</body>
+  </html>
